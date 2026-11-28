@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "{data/**,lib/**}",
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.mjs"
+    }
+  ]
+}

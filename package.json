@@ -1,0 +1,16 @@
+{
+  "name": "@vishalgodev/praman-solana-guard",
+  "version": "1.0.0",
+  "description": "Standalone Pre-Signature Solana & Token-2022 Spend Firewall with 20,022-entry US Treasury OFAC SDN/CMIC Screening",
+  "type": "module",
+  "main": "lib/solana.js",
+  "scripts": {
+    "test": "node test-solana.mjs",
+    "devnet": "node test-solana-devnet.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.8"
+  },
+  "license": "MIT",
+  "author": "VishAlgoDev"
+}

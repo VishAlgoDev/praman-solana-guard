@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praman Solana Spend Guard — Pre-Signature Transaction Firewall</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --brand:#1d4ed8; --ok:#059669; --halt:#dc2626; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+    h1 { font-size:1.75rem; margin:0.25rem 0; }
+    .badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:999px; background:#dbeafe; color:var(--brand); font-family:ui-monospace,monospace; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.35rem; margin-top:1.25rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.85rem; }
+    label { display:block; font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.3rem; }
+    input, select { width:100%; padding:0.55rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; font-family:inherit; }
+    button { margin-top:1rem; background:var(--ink); color:#fff; border:0; padding:0.65rem 1.2rem; border-radius:8px; font-weight:600; cursor:pointer; }
+    button:hover { background:var(--brand); }
+    pre { background:#0b1120; color:#e2e8f0; padding:1rem; border-radius:8px; overflow:auto; font-size:0.8rem; margin-top:1rem; }
+    a { color:var(--brand); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">SOLANA SPEND GUARD · LEGACY + v0 + TOKEN-2022</span>
+        <h1>Pre-Signature Firewall for Autonomous Solana Agents</h1>
+        <p style="margin:0.35rem 0 0;color:var(--muted)">Blocks supply-chain web3.js hooks, drainer wallets, OFAC SDN/CMIC entities, and Token-2022 TLV-12 PermanentDelegate traps before bytes sign.</p>
+      </div>
+      <a href="https://praman-desk.vercel.app" target="_blank" rel="noopener">Main Clearinghouse -></a>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="sc">Scenario Preset</label>
+          <select id="sc">
+            <option value="legit">Clean Devnet Transfer (0.001 SOL)</option>
+            <option value="drainer">Supply-Chain Drainer (FnvLGtucz4...)</option>
+            <option value="token2022">Token-2022 PermanentDelegate (TLV 12)</option>
+            <option value="cap">Single Spend Cap Exceeded (12 SOL &gt; 5 SOL)</option>
+            <option value="ofac">OFAC Sanctioned Counterparty</option>
+          </select>
+        </div>
+        <div>
+          <label for="rec">Custom Recipient Pubkey (optional)</label>
+          <input id="rec" placeholder="Leave blank to use preset">
+        </div>
+        <div>
+          <label for="amt">Amount (SOL)</label>
+          <input id="amt" value="0.001">
+        </div>
+      </div>
+      <button id="run">Run Pre-Signature Evaluation</button>
+      <pre id="out">Click above to evaluate against live 20,022-entry US Treasury SDN/CMIC + Drainer index...</pre>
+    </div>
+
+    <div class="card">
+      <strong>Verified Solana Devnet Settlement &amp; Tests</strong>
+      <ul>
+        <li>Live Devnet Confirmation: <a href="https://solscan.io/tx/4ZBB3waxEuQ5QqQrbfE1HCvNgANepswfHEXXyhGQKZ9QT8gstpKe8AgsFEusgLJ7sbYM7xGagHcTnPBCszfjx1yg?cluster=devnet" target="_blank" rel="noopener">Solscan 4ZBB3wax...</a></li>
+        <li>Automated Verification: <code>npm test</code> (30 unit assertions) &amp; <code>npm run devnet</code> (7 live Devnet RPC + settlement checks)</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    document.getElementById('run').onclick = async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Running SolanaSpendGuard...';
+      const r = await fetch('/api/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          scenario: document.getElementById('sc').value,
+          recipient: document.getElementById('rec').value.trim(),
+          amountSol: Number(document.getElementById('amt').value || 0.001)
+        })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
