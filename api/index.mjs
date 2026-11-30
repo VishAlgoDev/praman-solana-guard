@@ -97,9 +97,11 @@ export default async function handler(req, res) {
     const sdnPath = path.join(rootDir, 'data', 'sdn-snapshot.json');
     const addrScreen = screenSolanaRecipient(recipient, { sdnSnapshotPath: sdnPath });
     const entityScreen = entityName ? screenSolanaRecipient(entityName, { sdnSnapshotPath: sdnPath }) : { matched: false };
+    const maxSessionSol = Number(body.maxSessionSol ?? 10);
     const guard = new SolanaSpendGuard({
-      maxSingleSol,
-      maxSessionSol: Number(body.maxSessionSol ?? 10)
+      maxSingleSpend: { SOL: maxSingleSol, USDC: 500 },
+      maxSessionSpend: { SOL: maxSessionSol, USDC: 2000 },
+      sdnSnapshotPath: sdnPath
     });
 
     if (MALICIOUS_DRAINER_ADDRESSES.has(recipient)) {
@@ -108,7 +110,7 @@ export default async function handler(req, res) {
     if (addrScreen.matched || entityScreen.matched) {
       flags.push('OFAC_SANCTIONS_BLOCK');
     }
-    if (amountSol > maxSingleSol) {
+    if (amountSol > guard.maxSingleSpend.SOL) {
       flags.push('SINGLE_SPEND_CAP_EXCEEDED');
     }
 
@@ -126,7 +128,7 @@ export default async function handler(req, res) {
       maxSingleSol,
       flags,
       sdnEntriesScreened: db.count,
-      guardConfig: { maxSingleSol: guard.maxSingleSol, maxSessionSol: guard.maxSessionSol },
+      guardConfig: { maxSingleSpend: guard.maxSingleSpend, maxSessionSpend: guard.maxSessionSpend },
       devnetReferenceTx: 'https://solscan.io/tx/4ZBB3waxEuQ5QqQrbfE1HCvNgANepswfHEXXyhGQKZ9QT8gstpKe8AgsFEusgLJ7sbYM7xGagHcTnPBCszfjx1yg?cluster=devnet',
       certHash,
       summary: cleared
