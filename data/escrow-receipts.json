@@ -4,67 +4,226 @@
   "receipts": [
     {
       "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-      "query": "Screen counterparty Lazarus Group and Tornado Cash against OFAC SDN sanctions lists.",
+      "query": "Screen Lazarus Group against US Treasury OFAC SDN.",
+      "requestBody": null,
       "httpStatus": 200,
       "ok": true,
-      "durationMs": 7319,
-      "recordedAt": "2026-12-03T13:07:53.885Z",
+      "durationMs": 15277,
+      "recordedAt": "2026-12-03T15:15:05.126Z",
       "receipt": {
         "result": {
-          "miner_id": "6274",
-          "miner_name": "Telegraph general model",
-          "endpoint": "/chat",
+          "miner_id": "6121",
+          "miner_name": "TxLens",
+          "endpoint": "/sanctions-screening",
           "result": {
             "name": "Lazarus Group",
-            "matched": null,
+            "matched": true,
             "matches": [
-              "Lazarus Group"
+              "LAZARUS GROUP"
             ],
             "lists": [
-              "Lazarus Group"
+              "OFAC SDN list"
             ],
-            "match_score": null
+            "match_score": 1
           },
           "result_shape": "intent",
           "format_version": 3,
           "field_status": {
             "name": "ok",
-            "matched": "rejected",
+            "matched": "ok",
             "matches": "ok",
             "lists": "ok",
-            "match_score": "missing"
+            "match_score": "ok"
           },
-          "cost_usd": 0,
-          "duration_ms": 695,
-          "timestamp": "2026-12-03T13:07:51.82365807Z",
-          "reasoning": "last resort, no miner could answer: invalid_params: unknown param \"query\"; this intent takes: name",
+          "input": {
+            "name": "Lazarus Group"
+          },
+          "input_schema_version": 3,
+          "cost_usd": 0.01,
+          "duration_ms": 1284,
+          "timestamp": "2026-12-03T15:15:02.643565378Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: The user is asking to screen an entity against sanctions lists, which aligns with the SANCTIONS_SCREENING_MATCH_GENERAL intent. The TxLens miner has an endpoint `/sanctions-screening` that serves this intent. The `query` parameter is required for this endpoint, and the entity name 'Lazarus Group' from the provided parameters is used as the value for `query`.",
           "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
           "intent_version": 1,
-          "signal_hash": "0x3337d566cbd42576707722ea54fe6db02803ac69dce1edfa317be8157d1f062b",
-          "warnings": [
-            "no miner could answer this, so it was answered by a general model"
-          ],
+          "signal_hash": "0x3be8311a453a1e59dfbf88ab67df5bff6c74da5e0858d25e506d3b60ce5cf0f3",
           "payments": [
             {
-              "miner": "openai",
+              "miner": "txlens",
               "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
               "amount_uusdc": 10000,
-              "receipt_hash": "0x53fde1e470d10f9a19d9bc33ab46383f17e65756c5f8722f64e5deb357e10620"
+              "receipt_hash": "0xc1cb8bb64c7e67a7f738862e52089ae0f98a90d78c3ebff16753f2f604256aca"
             }
           ],
-          "delivery": "last_resort"
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "txlens",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "\"Lazarus Group\" is a match for \"LAZARUS GROUP\" on the US Treasury OFAC SDN list under the program DPRK3.",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "\"Lazarus Group\" is a match for \"LAZARUS GROUP\" on the US Treasury OFAC SDN list under the program DPRK3."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Screened against the US Treasury OFAC Specially Designated Nationals (SDN) list, a public US government dataset.",
+                "name": "attribution",
+                "path": "$.attribution",
+                "type": "string",
+                "value": "Screened against the US Treasury OFAC Specially Designated Nationals (SDN) list, a public US government dataset."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "sanctions-screening:lazarus-group",
+                "name": "canonical",
+                "path": "$.canonical",
+                "type": "string",
+                "value": "sanctions-screening:lazarus-group"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-12-03T15:15:02.561Z",
+                "name": "checked_at",
+                "path": "$.checked_at",
+                "type": "date",
+                "value": "2026-12-03T15:15:02.561Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "1",
+                "name": "confidence",
+                "path": "$.confidence",
+                "type": "integer",
+                "value": 1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "matched",
+                "path": "$.matched",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "27307",
+                "name": "ent_num",
+                "path": "$.matches[0].ent_num",
+                "type": "string",
+                "value": "27307"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "1",
+                "name": "match_score",
+                "path": "$.matches[0].match_score",
+                "type": "integer",
+                "value": 1
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "LAZARUS GROUP",
+                "name": "name",
+                "path": "$.matches[0].name",
+                "type": "string",
+                "value": "LAZARUS GROUP"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "DPRK3",
+                "name": "program",
+                "path": "$.matches[0].program",
+                "type": "string",
+                "value": "DPRK3"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Digital Currency Address - ETH 0x098B716B8Aaf21512996dC57EB0615e2383E2f96; alt. Digital Currency Address - ETH 0xa0e1c89Ef1a489c9C7dE96311eD5Ce5D32c20E4B; alt. Digital Currency Address - ETH 0x3Cffd56B47B7b41c56258D9C7731ABaDc360E073; alt. ...",
+                "name": "remarks",
+                "path": "$.matches[0].remarks",
+                "type": "string",
+                "value": "Digital Currency Address - ETH 0x098B716B8Aaf21512996dC57EB0615e2383E2f96; alt. Digital Currency Address - ETH 0xa0e1c89Ef1a489c9C7dE96311eD5Ce5D32c20E4B; alt. Digital Currency Address - ETH 0x3Cffd56B47B7b41c56258D9C7731ABaDc360E073; alt. Digital Currency Address - ETH 0x53b6936513e738f44FB50d2b9476730C0Ab3Bfc1; alt. Digital Currency Address - ETH 0x35fB6f6DB4fb05e6A4cE86f2C93691425626d4b1; alt. Digital Currency Address - ETH 0xF7B31119c2682c88d88D455dBb9d5932c65Cf1bE; alt. Digital Currency Address - ETH 0x3e37627dEAA754090fBFbb8bd226c1CE66D255e9; alt. Digital Currency Address - ETH 0x08723392Ed15743cc38513C4925f5e6be5c17243; Secondary sanctions risk: North Korea Sanctions Regulations, sections 510.201 and 510.210; Transactions Prohibited For Persons Owned or Controlled By U.S. Financial Institutions: North Korea Sanctions Regulations section 510.214; a.k.a. 'HIDDEN COBRA'; a.k.a. 'OFFICE 91'; a.k.a. 'GUARDIANS OF PEACE'; a.k.a. 'THE NEW ROMANTIC CYBER ARMY TEAM'; a.k.a. 'WHOIS HACKIN"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Lazarus Group",
+                "name": "query",
+                "path": "$.query",
+                "type": "string",
+                "value": "Lazarus Group"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "19630",
+                "name": "records_screened",
+                "path": "$.records_screened",
+                "type": "integer",
+                "value": 19630
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "OFAC SDN list (treasury.gov)",
+                "name": "source",
+                "path": "$.source",
+                "type": "string",
+                "value": "OFAC SDN list (treasury.gov)"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "ok",
+                "name": "status",
+                "path": "$.status",
+                "type": "string",
+                "value": "ok"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "\"Lazarus Group\" is a match for \"LAZARUS GROUP\" on the US Treasury OFAC SDN list under the program DPRK3.",
+                "name": "summary",
+                "path": "$.summary",
+                "type": "string",
+                "value": "\"Lazarus Group\" is a match for \"LAZARUS GROUP\" on the US Treasury OFAC SDN list under the program DPRK3."
+              }
+            ],
+            "raw_sha256": "0aba7a8276552aee2865e2ba54ce580bdf6a4c92623e41e256da9488c98b5a2e"
+          }
         },
         "receipt": {
-          "receipt_hash": "0x53fde1e470d10f9a19d9bc33ab46383f17e65756c5f8722f64e5deb357e10620",
+          "receipt_hash": "0xc1cb8bb64c7e67a7f738862e52089ae0f98a90d78c3ebff16753f2f604256aca",
           "rail": "escrow",
           "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
-          "miner": "6274",
+          "miner": "6121",
           "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
           "amount_uusdc": "10000",
-          "epoch_id": 109,
+          "epoch_id": 110,
           "settlement": "epoch",
           "chain": "telegraph",
-          "timestamp": 1796303274
+          "timestamp": 1796310905
         }
       }
     }
