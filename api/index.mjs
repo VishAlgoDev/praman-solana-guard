@@ -138,5 +138,11 @@ export default async function handler(req, res) {
     });
   }
 
+  if (url.pathname === '/api/telegraph-receipts') {
+    const p = path.join(rootDir, 'data', 'escrow-receipts.json');
+    if (fs.existsSync(p)) return sendJson(res, 200, JSON.parse(fs.readFileSync(p, 'utf8')));
+    return sendJson(res, 200, { ok: true, receipts: [] });
+  }
+
   return sendJson(res, 404, { error: `Unknown path: ${url.pathname}` });
 }

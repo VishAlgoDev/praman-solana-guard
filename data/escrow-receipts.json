@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "network": "telegraph-anjoman-escrow",
+  "receipts": [
+    {
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "query": "Screen counterparty Lazarus Group and Tornado Cash against OFAC SDN sanctions lists.",
+      "httpStatus": 200,
+      "ok": true,
+      "durationMs": 7319,
+      "recordedAt": "2026-12-03T13:07:53.885Z",
+      "receipt": {
+        "result": {
+          "miner_id": "6274",
+          "miner_name": "Telegraph general model",
+          "endpoint": "/chat",
+          "result": {
+            "name": "Lazarus Group",
+            "matched": null,
+            "matches": [
+              "Lazarus Group"
+            ],
+            "lists": [
+              "Lazarus Group"
+            ],
+            "match_score": null
+          },
+          "result_shape": "intent",
+          "format_version": 3,
+          "field_status": {
+            "name": "ok",
+            "matched": "rejected",
+            "matches": "ok",
+            "lists": "ok",
+            "match_score": "missing"
+          },
+          "cost_usd": 0,
+          "duration_ms": 695,
+          "timestamp": "2026-12-03T13:07:51.82365807Z",
+          "reasoning": "last resort, no miner could answer: invalid_params: unknown param \"query\"; this intent takes: name",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "intent_version": 1,
+          "signal_hash": "0x3337d566cbd42576707722ea54fe6db02803ac69dce1edfa317be8157d1f062b",
+          "warnings": [
+            "no miner could answer this, so it was answered by a general model"
+          ],
+          "payments": [
+            {
+              "miner": "openai",
+              "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0x53fde1e470d10f9a19d9bc33ab46383f17e65756c5f8722f64e5deb357e10620"
+            }
+          ],
+          "delivery": "last_resort"
+        },
+        "receipt": {
+          "receipt_hash": "0x53fde1e470d10f9a19d9bc33ab46383f17e65756c5f8722f64e5deb357e10620",
+          "rail": "escrow",
+          "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
+          "miner": "6274",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 109,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796303274
+        }
+      }
+    }
+  ]
+}
